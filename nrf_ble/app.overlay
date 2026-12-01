@@ -1,6 +1,9 @@
 / {
     aliases {
         nrf-irq = &my_nrf_irq_pin;
+        nrf-ce1 = &nrf24_ce1_pin;
+        nrf-irq2 = &nrf24_irq2_pin;
+        nrf-ce2 = &nrf24_ce2_pin;
         new-led = &new_led;
     };
 
@@ -10,13 +13,41 @@
         my_nrf_irq_pin: irq_pin {
             gpios = <&gpio0 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
         };
+
+        nrf24_irq2_pin: irq2_pin {
+            gpios = <&gpio0 5 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        };
     };
 
     custom_outputs {
         compatible = "gpio-leds";
         new_led: led {
             gpios = <&gpio0 17 GPIO_ACTIVE_LOW>;
-
         };
+
+        nrf24_ce1_pin: ce1_pin {
+            gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+        };
+
+        nrf24_ce2_pin: ce2_pin {
+            gpios = <&gpio0 28 GPIO_ACTIVE_HIGH>;
+        };
+    };
+};
+
+&xiao_spi {
+    status = "okay";
+    cs-gpios = <&gpio0 3 GPIO_ACTIVE_LOW>, <&gpio0 29 GPIO_ACTIVE_LOW>;
+
+    nrf24_radio1: nrf24l01@0 {
+        compatible = "vnd,spi-device";
+        reg = <0>;
+        spi-max-frequency = <8000000>;
+    };
+
+    nrf24_radio2: nrf24l01@1 {
+        compatible = "vnd,spi-device";
+        reg = <1>;
+        spi-max-frequency = <8000000>;
     };
 };

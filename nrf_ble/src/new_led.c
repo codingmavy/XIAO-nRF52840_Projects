@@ -24,4 +24,4 @@ void new_led_thread(void *p1, void *p2, void *p3)
             new_led();
         }
 }
-K_THREAD_DEFINE(new_led_thread_id, 1024, new_led_thread, NULL, NULL, NULL, 7, 0, 0);
+// K_THREAD_DEFINE(new_led_thread_id, 1024, new_led_thread, NULL, NULL, NULL, 7, 0, 0);

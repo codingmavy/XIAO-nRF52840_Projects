@@ -101,9 +101,7 @@ west build -b xiao_ble/nrf52840 -p always
 Flash over SWD with ST-Link:
 
 ```bash
-west flash --cmd-pre-init "source [find interface/stlink.cfg]" \
-           --cmd-pre-init "transport select swd" \
-           --cmd-pre-init "source [find target/nordic/nrf52.cfg]"
+west flash --cmd-pre-init "source [find interface/stlink.cfg]" --cmd-pre-init "transport select swd" --cmd-pre-init "source [find target/nordic/nrf52.cfg]"
 ```
 
 Wiring for flashing: connect the ST-Link's SWDIO, SWCLK, and GND to the board's SWD pads, and make sure the board is powered.
